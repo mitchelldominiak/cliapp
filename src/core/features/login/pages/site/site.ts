@@ -86,11 +86,13 @@ export default class CoreLoginSitePage implements OnInit {
      * @inheritdoc
      */
     async ngOnInit(): Promise<void> {
-        let url = '';
-        this.siteSelector = CoreConstants.CONFIG.multisitesdisplay;
+    let url = '';
+    this.siteSelector = CoreConstants.CONFIG.multisitesdisplay;
 
-        const siteFinderSettings: Partial<CoreLoginSiteFinderSettings> = CoreConstants.CONFIG.sitefindersettings || {};
-        this.siteFinderSettings = {
+    url = 'https://christianleaders.org';
+
+    const siteFinderSettings: Partial<CoreLoginSiteFinderSettings> = CoreConstants.CONFIG.sitefindersettings || {};
+    this.siteFinderSettings = {
             displaysitename: true,
             displayimage: true,
             displayalias: true,
@@ -100,18 +102,9 @@ export default class CoreLoginSitePage implements OnInit {
             ...siteFinderSettings,
         };
 
-        // Load fixed sites if they're set.
-        const sites = await CoreLoginHelper.getAvailableSites();
-
-        if (sites.length) {
-            url = await this.initSiteSelector();
-        } else {
-            url = await this.consumeInstallReferrerUrl() ?? '';
-
-            if (url) {
-                this.connect(url);
-            }
-        }
+       // Force CLI as the only startup site.
+url = 'https://christianleaders.org';
+this.connect(url);
 
         this.showScanQR = CoreLoginHelper.displayQRInSiteScreen();
 
